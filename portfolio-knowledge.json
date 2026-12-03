@@ -1,0 +1,115 @@
+{
+  "owner": {
+    "name": "Yash Bhardwaj",
+    "role": "UI/UX & Graphic Designer, Video Editor, and AI-Assisted Developer",
+    "portfolioYears": "2024-2026",
+    "tagline": "DESIGN / Figma / Adobe / Premiere Pro & After Effects",
+    "summary": "Multidisciplinary creative specializing in UI/UX design, graphic design, video editing, and AI-assisted development. Combines creative thinking, visual storytelling, and modern technology to craft intuitive digital experiences, impactful visuals, engaging videos, and functional web solutions with a focus on simplicity, usability, and innovation."
+  },
+  "contact": {
+    "email": "yb500789@gmail.com",
+    "phone": "(935)070-8106",
+    "location": "SachTech Solution Pvt. Ltd., C-86, Phase 7, Industrial Area, Sector 74, Sahibzada Ajit Singh Nagar, Punjab 160055, India",
+    "instagram": "https://www.instagram.com/yashbhardwaj.001?hvrq=MTB4dXVrc3h6a3p0NA==",
+    "linkedin": "https://www.linkedin.com/in/yash-bhardwaj-a2453a333?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "resumeNote": "Visitors can download the resume using the Get Resume button in the top header."
+  },
+  "skills": [
+    {
+      "name": "UI/UX Design",
+      "details": "Wireframing, prototyping, user flows, design systems, mobile apps, and web interfaces."
+    },
+    {
+      "name": "Graphic Design",
+      "details": "Brand identity, social media creatives, visual storytelling, marketing assets, and digital graphics."
+    },
+    {
+      "name": "Video Editing",
+      "details": "Video production, motion graphics, color grading, visual effects, and creative storytelling."
+    },
+    {
+      "name": "AI-Assisted Development",
+      "details": "Figma to code, responsive websites, React development, AI coding tools, and automation fundamentals."
+    }
+  ],
+  "tools": [
+    "Figma",
+    "Adobe XD",
+    "Adobe Photoshop",
+    "Adobe Illustrator",
+    "Adobe Premiere Pro",
+    "Adobe After Effects",
+    "React",
+    "VS Code",
+    "Codex",
+    "Claude",
+    "Google Antigravity"
+  ],
+  "projects": [
+    {
+      "name": "Brand Identity Sketches",
+      "category": "Branding",
+      "description": "Pencil studies for Stylistic, TravelMedVault, and Trophy QR, alongside a paw-print concept."
+    },
+    {
+      "name": "Therapy",
+      "category": "Mobile UI Design",
+      "description": "Two mobile app mockups showing a stress response questionnaire and a dashboard for health metrics."
+    },
+    {
+      "name": "Video Editing Workspace",
+      "category": "Video Editing",
+      "description": "A workstation scene showing an editing timeline, preview monitor, and color grading controls."
+    },
+    {
+      "name": "Apex Agency",
+      "category": "Mobile UI Design",
+      "description": "Mobile UI mockup featuring a gold-accented August leaderboard and a landscape splash screen."
+    },
+    {
+      "name": "Fyle My Style",
+      "category": "Web UI Design",
+      "description": "Black-and-gold fashion website mockups showing a landing page and styles for recommendations and shopping."
+    },
+    {
+      "name": "Design & Development Workspace",
+      "category": "Design & Development",
+      "description": "A dual-monitor setup showing an interface design on one display and source code on the other."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What services do you offer?",
+      "answer": "UI/UX design, graphic design, video editing, and AI-assisted development, creating visually engaging and user-focused digital experiences."
+    },
+    {
+      "question": "How do you start a new project?",
+      "answer": "Begins by understanding goals, target audience, and requirements, then explores creative directions and develops a tailored solution."
+    },
+    {
+      "question": "How long does a project take?",
+      "answer": "Timelines depend on complexity, requirements, and feedback. A clear timeline is established before starting to ensure a smooth workflow."
+    },
+    {
+      "question": "Can you redesign an existing app or website?",
+      "answer": "Yes, existing digital products can be redesigned to improve usability, visual appeal, accessibility, and overall user experience."
+    },
+    {
+      "question": "Do you use AI in your creative and development process?",
+      "answer": "Yes, AI-powered tools are integrated into design, video editing, and development workflows to improve efficiency, explore creative possibilities, and build functional digital solutions."
+    }
+  ],
+  "sections": {
+    "projects": { "selector": "#projects-title", "label": "View Recent Projects" },
+    "skills": { "selector": "#skills-title", "label": "Explore Skills" },
+    "tools": { "selector": "#tools-title", "label": "See Tools & Tech" },
+    "faq": { "selector": "#faq-title", "label": "Read FAQs" },
+    "contact": { "selector": "#contact-title", "label": "Go to Contact" }
+  },
+  "ctaActions": [
+    "discuss-project",
+    "send-message",
+    "schedule-call",
+    "discuss-opportunity"
+  ]
+}

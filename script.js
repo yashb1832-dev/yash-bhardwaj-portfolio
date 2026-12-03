@@ -1,0 +1,91 @@
+const contactForm = document.querySelector('.contact-form');
+const formStatus = document.querySelector('#form-status');
+
+contactForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  // Replace this demo handler with the real submission request when an endpoint is available.
+  formStatus.textContent = 'Demo only. Your message was not sent.';
+});
+
+contactForm.addEventListener('input', () => {
+  formStatus.textContent = '';
+});
+
+contactForm.querySelector('button[type=submit]').disabled = false;
+
+if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { rootMargin: '0px 0px -28px 0px' });
+
+  document.querySelectorAll('.about, .skill-card, .contact').forEach((section) => {
+    revealObserver.observe(section);
+  });
+}
+
+const faqItems = document.querySelectorAll('.faq-item');
+const faqCloseTimers = new WeakMap();
+
+if (window.matchMedia('(hover: hover)').matches) {
+  faqItems.forEach((item) => {
+    item.addEventListener('mouseenter', () => {
+      clearTimeout(faqCloseTimers.get(item));
+      item.open = true;
+    });
+
+    item.addEventListener('mouseleave', () => {
+      clearTimeout(faqCloseTimers.get(item));
+      const timer = setTimeout(() => {
+        item.open = false;
+      }, 50);
+      faqCloseTimers.set(item, timer);
+    });
+  });
+}
+
+const projectDialog = document.querySelector('.project-dialog');
+
+if (typeof projectDialog.showModal === 'function') {
+  const dialogTitle = projectDialog.querySelector('#project-detail-title');
+  const dialogCategory = projectDialog.querySelector('#project-detail-category');
+  const dialogDescription = projectDialog.querySelector('#project-detail-description');
+  const dialogImage = projectDialog.querySelector('.project-dialog-image');
+  let projectTrigger = null;
+
+  document.querySelectorAll('.project-trigger').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const image = button.closest('figure').querySelector('img');
+      projectTrigger = button;
+      dialogTitle.textContent = button.querySelector('.project-name').textContent;
+      dialogCategory.textContent = button.querySelector('.project-category').textContent;
+      dialogDescription.textContent = button.dataset.description;
+      dialogImage.src = image.currentSrc || image.src;
+      dialogImage.alt = image.alt;
+      projectDialog.showModal();
+    });
+  });
+
+  projectDialog.addEventListener('click', (event) => {
+    if (event.target === projectDialog) projectDialog.close();
+  });
+
+  projectDialog.addEventListener('close', () => {
+    projectTrigger?.focus({ preventScroll: true });
+  });
+}
+
+const marquee = document.querySelector('.tools-marquee');
+const toolsTrack = marquee.querySelector('.tools-track');
+const loop = toolsTrack.firstElementChild.cloneNode(true);
+
+loop.setAttribute('aria-hidden', 'true');
+loop.removeAttribute('aria-label');
+toolsTrack.append(loop);
+marquee.classList.add('has-loop');
