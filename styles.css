@@ -628,6 +628,7 @@ h2, h3 { font: 500 max(19px, 30 * var(--u))/1.2666667 var(--display); }
   position: absolute;
   z-index: 2;
   inset: 0;
+  display: block;
   width: 100%;
   padding: 0;
   border: 0;
@@ -635,7 +636,24 @@ h2, h3 { font: 500 max(19px, 30 * var(--u))/1.2666667 var(--display); }
   background: transparent;
   color: #fff;
   text-align: start;
+  text-decoration: none;
   cursor: pointer;
+}
+
+.project-case-study-link .project-cta {
+  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+
+.project-case-study-link:is(:hover, :focus-visible) .project-cta {
+  border-color: var(--cyan);
+  background: #0e2436;
+  color: #b8f7ff;
+}
+
+html.is-navigating .site {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 180ms ease, transform 180ms ease;
 }
 
 .project-trigger:focus-visible { outline-offset: -3px; }

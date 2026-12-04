@@ -58,7 +58,7 @@ if (typeof projectDialog.showModal === 'function') {
   const dialogImage = projectDialog.querySelector('.project-dialog-image');
   let projectTrigger = null;
 
-  document.querySelectorAll('.project-trigger').forEach((button) => {
+  document.querySelectorAll('button.project-trigger').forEach((button) => {
     button.hidden = false;
     button.addEventListener('click', () => {
       const image = button.closest('figure').querySelector('img');
@@ -89,3 +89,49 @@ loop.setAttribute('aria-hidden', 'true');
 loop.removeAttribute('aria-label');
 toolsTrack.append(loop);
 marquee.classList.add('has-loop');
+
+const CASE_STUDY_SCROLL_KEY = 'yb_portfolio_scroll';
+const CASE_STUDY_RETURN_KEY = 'yb_return_from_case_study';
+
+document.querySelectorAll('.project-case-study-link').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+
+    try {
+      sessionStorage.setItem(CASE_STUDY_SCROLL_KEY, String(window.scrollY));
+      sessionStorage.setItem(CASE_STUDY_RETURN_KEY, '1');
+    } catch {
+      // Ignore storage errors.
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.location.href = link.href;
+      return;
+    }
+
+    document.documentElement.classList.add('is-navigating');
+    setTimeout(() => {
+      window.location.href = link.href;
+    }, 170);
+  });
+});
+
+function restoreGalleryScroll() {
+  document.documentElement.classList.remove('is-navigating');
+  try {
+    if (sessionStorage.getItem(CASE_STUDY_RETURN_KEY) !== '1') return;
+    const savedY = Number.parseFloat(sessionStorage.getItem(CASE_STUDY_SCROLL_KEY) || '');
+    sessionStorage.removeItem(CASE_STUDY_RETURN_KEY);
+    if (Number.isFinite(savedY) && savedY > 0) {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: savedY, behavior: 'instant' });
+      });
+    }
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
+window.addEventListener('pageshow', restoreGalleryScroll);
+restoreGalleryScroll();

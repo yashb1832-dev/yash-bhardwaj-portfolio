@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/projects/therapy", "destination": "/projects/therapy/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/chat", "destination": "/api/chat.mjs" }
   ],

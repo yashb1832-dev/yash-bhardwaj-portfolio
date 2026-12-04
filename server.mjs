@@ -175,13 +175,32 @@ function handleStatic(req, res, urlPath) {
   }
 
   fs.stat(resolved, (err, stats) => {
-    if (err || !stats.isFile()) {
+    if (err) {
       res.writeHead(404);
       res.end('Not Found');
       return;
     }
 
-    const ext = path.extname(resolved).toLowerCase();
+    let filePath = resolved;
+    if (stats.isDirectory()) {
+      if (!urlPath.endsWith('/')) {
+        res.writeHead(301, { Location: `${urlPath}/` });
+        res.end();
+        return;
+      }
+      filePath = path.join(resolved, 'index.html');
+      if (!fs.existsSync(filePath)) {
+        res.writeHead(404);
+        res.end('Not Found');
+        return;
+      }
+    } else if (!stats.isFile()) {
+      res.writeHead(404);
+      res.end('Not Found');
+      return;
+    }
+
+    const ext = path.extname(filePath).toLowerCase();
     res.writeHead(200, {
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
       'X-Content-Type-Options': 'nosniff',
@@ -193,7 +212,7 @@ function handleStatic(req, res, urlPath) {
       return;
     }
 
-    fs.createReadStream(resolved).pipe(res);
+    fs.createReadStream(filePath).pipe(res);
   });
 }
 
