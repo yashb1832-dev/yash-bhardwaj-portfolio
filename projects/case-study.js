@@ -244,12 +244,47 @@
   function applyInlineZoom(next) {
     inlineScale = Math.min(250, Math.max(100, next));
     finalImg.style.width = `${inlineScale}%`;
+    finalStage.classList.toggle('is-zoomed', inlineScale > 100);
     inlineLabel.textContent = `${inlineScale}%`;
     inlineOutBtn.disabled = inlineScale <= 100;
     inlineInBtn.disabled = inlineScale >= 250;
+    if (inlineScale === 100) {
+      finalStage.scrollTo({ top: 0, left: 0 });
+    }
   }
 
   applyInlineZoom(100);
+
+  // Drag-to-pan when inline image is zoomed
+  let isPanning = false;
+  let panMoved = false;
+  let panStartX = 0;
+  let panStartY = 0;
+  let panScrollLeft = 0;
+  let panScrollTop = 0;
+
+  finalStage.addEventListener('pointerdown', (event) => {
+    if (inlineScale <= 100 || event.button !== 0) return;
+    isPanning = true;
+    panMoved = false;
+    panStartX = event.clientX;
+    panStartY = event.clientY;
+    panScrollLeft = finalStage.scrollLeft;
+    panScrollTop = finalStage.scrollTop;
+  });
+
+  window.addEventListener('pointermove', (event) => {
+    if (!isPanning) return;
+    const dx = event.clientX - panStartX;
+    const dy = event.clientY - panStartY;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) panMoved = true;
+    finalStage.scrollLeft = panScrollLeft - dx;
+    finalStage.scrollTop = panScrollTop - dy;
+  });
+
+  window.addEventListener('pointerup', () => {
+    isPanning = false;
+  });
 
   root.querySelectorAll('[data-inline-zoom]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -270,23 +305,38 @@
   const closeFsBtn = root.querySelector('[data-close-fullscreen]');
   let modalScale = 100;
 
+  function getModalBaseWidth() {
+    const ratio =
+      modalImg.naturalWidth && modalImg.naturalHeight
+        ? modalImg.naturalWidth / modalImg.naturalHeight
+        : 16 / 9;
+    const maxByWidth = Math.min(window.innerWidth * 0.92, 1340);
+    const maxByHeight = Math.max(240, window.innerHeight - 130) * ratio;
+    return Math.round(Math.min(maxByWidth, maxByHeight));
+  }
+
   function applyModalZoom(next) {
     modalScale = Math.min(250, Math.max(100, next));
-    modalImg.style.transform = `scale(${modalScale / 100})`;
+    const baseWidth = getModalBaseWidth();
+    modalImg.style.width = `${Math.round(baseWidth * (modalScale / 100))}px`;
     modalLabel.textContent = `${modalScale}%`;
     modalOutBtn.disabled = modalScale <= 100;
     modalInBtn.disabled = modalScale >= 250;
   }
 
   function openLightbox() {
-    applyModalZoom(100);
     if (typeof lightbox.showModal === 'function') {
       lightbox.showModal();
+      applyModalZoom(100);
     }
   }
 
   openFsBtn.addEventListener('click', openLightbox);
-  finalStage.addEventListener('click', openLightbox);
+  finalStage.addEventListener('click', () => {
+    if (inlineScale === 100 && !panMoved) {
+      openLightbox();
+    }
+  });
   closeFsBtn.addEventListener('click', () => lightbox.close());
 
   lightbox.addEventListener('click', (event) => {
