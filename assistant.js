@@ -90,14 +90,40 @@
   };
 
   function getLocalFallback(question) {
-    const q = question.toLowerCase();
-    if (q.includes('cost') || q.includes('price') || q.includes('pricing') || q.includes('how much') || q.includes('quote') || q.includes('rate')) {
+    const q = question.trim().toLowerCase();
+    const isHinglish = /\b(kya|kaise|kaisa|namaste|shukriya|dhanyawad|bhai|yaar|btao|batao|karna|chahiye|kitna|paisa|kharcha|kaam|aap|tum|mera|meri|mujhe|haan|nahi)\b/i.test(q);
+
+    if (/^(hi+|hii+|hello+|hey+|helo+|hola|namaste|good\s*(morning|afternoon|evening)|gm|yo+|sup|wassup|what'?s\s*up|kya\s*haal(\s*hai)?|kaise\s*ho)\b[!.\s?]*$/i.test(q)) {
+      return {
+        reply: isHinglish
+          ? "Hey! 😊 Sab badhiya! Main Yash ka AI portfolio assistant hoon—batao aaj kya dekhna pasand karoge, ya kisi project ke baare mein baat karni hai?"
+          : "Hey there! 😊 Good to see you here. I'm Yash's AI assistant—just exploring his portfolio, or working on something cool yourself?",
+        suggestedLinks: [],
+      };
+    }
+    if (/^(thanks?|thank\s*you|thx|ty|cool|nice|awesome|great|ok+|okay|shukriya|dhanyawad|badhiya)\b[!.\s]*$/i.test(q)) {
+      return {
+        reply: isHinglish
+          ? "Anytime! 😊 Aur kuch jaanna ho toh bina jhijhak pooch lena."
+          : "Anytime! 😊 Feel free to ask if anything else comes to mind.",
+        suggestedLinks: [],
+      };
+    }
+    if (/\b(who\s+are\s+you|are\s+you\s+(a\s+)?(bot|ai|real|human|yash)|tum\s+kaun|kaun\s+ho)\b/i.test(q)) {
+      return {
+        reply: isHinglish
+          ? "Main Yash Bhardwaj ka AI portfolio assistant hoon! 🤖 Main unke designs, projects aur skills ke baare mein help kar sakta hoon, aur agar aap connect karna chahein toh unse milwa bhi sakta hoon."
+          : "I'm Yash Bhardwaj's AI portfolio assistant! 🤖 I'm here to help you explore his work and answer questions, or help connect you directly with Yash if you'd like to collaborate.",
+        suggestedLinks: [],
+      };
+    }
+    if (q.includes('cost') || q.includes('price') || q.includes('pricing') || q.includes('how much') || q.includes('quote') || q.includes('rate') || q.includes('kitna') || q.includes('kharcha') || q.includes('paisa')) {
       return LOCAL_FALLBACK_ANSWERS.cost;
     }
-    if (q.includes('opportunit') || q.includes('open to') || q.includes('available') || q.includes('job') || q.includes('position') || q.includes('role')) {
+    if (q.includes('opportunit') || q.includes('open to') || q.includes('available') || q.includes('job') || q.includes('position') || q.includes('role') || q.includes('hiring')) {
       return LOCAL_FALLBACK_ANSWERS.opportunities;
     }
-    if (q.includes('bring my idea') || q.includes('idea to life') || q.includes('idea') || q.includes('can you build') || q.includes('can you design')) {
+    if (q.includes('bring my idea') || q.includes('idea to life') || q.includes('idea') || q.includes('can you build') || q.includes('can you design') || q.includes('banwana') || q.includes('banana')) {
       return LOCAL_FALLBACK_ANSWERS.idea;
     }
     if (
@@ -106,10 +132,10 @@
     ) {
       return LOCAL_FALLBACK_ANSWERS.projectDetails;
     }
-    if (q.includes('skill') || q.includes('experience') || q.includes('service') || q.includes('do you do')) {
+    if (q.includes('skill') || q.includes('experience') || q.includes('service') || q.includes('do you do') || q.includes('kya karta')) {
       return LOCAL_FALLBACK_ANSWERS.skills;
     }
-    if (q.includes('project') || q.includes('work') || q.includes('therapy') || q.includes('apex') || q.includes('fyle') || q.includes('sketch')) {
+    if (q.includes('project') || q.includes('work') || q.includes('therapy') || q.includes('apex') || q.includes('fyle') || q.includes('sketch') || q.includes('kaam')) {
       return LOCAL_FALLBACK_ANSWERS.projects;
     }
     if (q.includes('hire') || q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('call') || q.includes('reach') || q.includes('resume') || q.includes('cv')) {
@@ -511,7 +537,7 @@
       setRobotState(isBusy ? 'thinking' : 'idle');
     }
 
-    async function requestReply(userMessage) {
+    async function requestReply(userMessage, priorHistory) {
       const fallback = getLocalFallback(userMessage);
 
       // When opened via file://, respond cleanly with verified local knowledge.
@@ -519,15 +545,15 @@
         if (fallback) return fallback;
         return {
           reply:
-            "I'm currently in offline mode, so I can best help with Yash's skills, projects, process, or connecting you directly. What kind of project or opportunity are you exploring?",
-          suggestedLinks: ['discuss-project', 'send-message', 'projects'],
+            "I'm in offline mode right now, though I'd still love to help! You can ask about Yash's design or dev work, recent projects, or how to get in touch.",
+          suggestedLinks: [],
         };
       }
 
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: userMessage, history }),
+        body: JSON.stringify({ message: userMessage, history: priorHistory }),
       });
 
       if (response.ok) {
@@ -548,8 +574,8 @@
       if (errBody.error === 'AI_NOT_CONFIGURED' || response.status === 404 || response.status === 405) {
         return {
           reply:
-            "I'm in portfolio mode right now—I can share Yash's verified projects, skills, and services, or help you connect with him directly. What type of project or timeline do you have in mind?",
-          suggestedLinks: ['discuss-project', 'send-message', 'projects'],
+            "I'm in local portfolio mode right now—feel free to ask about Yash's UI/UX design, branding, video editing, or recent projects, and I'll point you in the right direction!",
+          suggestedLinks: [],
         };
       }
 
@@ -560,6 +586,7 @@
       const message = rawText.trim();
       if (!message || isBusy) return;
 
+      const priorHistory = history.slice();
       isBusy = true;
       sendBtn.disabled = true;
       appendMessage('user', message);
@@ -567,7 +594,7 @@
       const typingEl = showTypingIndicator();
 
       try {
-        const result = await requestReply(message);
+        const result = await requestReply(message, priorHistory);
         typingEl.remove();
         appendMessage('assistant', result.reply, {
           suggestedLinks: Array.isArray(result.suggestedLinks) ? result.suggestedLinks : [],
