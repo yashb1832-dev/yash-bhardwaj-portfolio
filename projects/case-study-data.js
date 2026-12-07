@@ -91,4 +91,96 @@ window.PORTFOLIO_CASE_STUDIES = {
       href: '../../#contact-title',
     },
   },
+  'apex-agency': {
+    indexLabel: 'FEATURED PROJECT / 02',
+    title: 'APEX AGENCY',
+    tagline: 'Building systems and leaders that outlast us.',
+    category: 'Agency Performance & Leadership App',
+    role: 'UI/UX Designer',
+    tools: 'Figma',
+    logo: '../../assets/apex-logo.png',
+    logoAlt: 'APEX Agency metallic gold logo',
+    heroImage: '../../assets/apex-agency-hero.jpg',
+    heroAlt:
+      'APEX Agency luxury black and gold mobile app showcase featuring navigation drawer, September Performance Overview, August Leaderboard, and splash screen',
+    overview:
+      'APEX Agency is an elite agency performance and leadership mobile platform built around Legacy, Leadership, and Excellence—uniting real-time sales performance, market breakdowns, team communication, and competitive leaderboards in a disciplined black-and-gold experience.',
+    challenge:
+      'High-performing agency teams often track sales volume, market segments, team communication, and leaderboard rankings across fragmented tools, reducing daily clarity and momentum.',
+    solution:
+      'A unified dark-and-gold mobile platform pairing a September Performance Overview dashboard, Market Breakdown metrics, live August Leaderboards, and structured Home, Chat, Leaderboard, and Profile navigation.',
+    features: [
+      {
+        title: 'Performance Overview Dashboard',
+        description:
+          'Presents monthly bar trends alongside ALP Sold, Hybrid, Net, % of Sales, ALP / Deal, and Fall Off % cards for quick executive scanning.',
+      },
+      {
+        title: 'August Leaderboard',
+        description:
+          'Highlights top performers with metallic podium trophies alongside ranked ALP totals across the agency roster.',
+      },
+      {
+        title: 'Market Breakdown',
+        description:
+          'Organizes category volume, deal counts, and share percentages across REF, VET, GLOBE, and HC segments in a clean table.',
+      },
+      {
+        title: 'Structured Navigation Drawer',
+        description:
+          'Groups Home (Dashboard, Overview, Notifications), Chat (Apex Agency, News Channel, Team Chat), Leaderboard (Sold, Hybrid, Net), and Profile (Activity).',
+      },
+      {
+        title: 'Legacy, Leadership & Excellence',
+        description:
+          'Anchors the product identity in three clear agency values—discipline, unity, and innovation—across every touchpoint.',
+      },
+      {
+        title: 'Luxury Black & Gold UI System',
+        description:
+          'Matte charcoal surfaces paired with metallic gold accents and legible green/amber metric readouts maintain high contrast without clutter.',
+      },
+    ],
+    approach: {
+      pillars: [
+        {
+          heading: 'Visual Design Direction',
+          text: 'Matte obsidian surfaces paired with brushed metallic gold hierarchy evoke authority, discipline, and elite fintech precision.',
+        },
+        {
+          heading: 'Information Hierarchy',
+          text: 'Monthly bar trends lead the Performance Overview, followed by compact metric cards and scannable market breakdown rows.',
+        },
+        {
+          heading: 'User Experience Considerations',
+          text: 'Persistent bottom navigation (Dashboard, Leaderboards, Chat, Profile) plus a structured drawer keeps high-frequency views one tap away.',
+        },
+      ],
+      processSteps: [
+        { num: '01', label: 'Concept & Flows' },
+        { num: '02', label: 'Wireframe Exploration' },
+        { num: '03', label: 'Visual Design' },
+        { num: '04', label: 'Screen Refinement' },
+      ],
+    },
+    wireframes: {
+      badge: 'Reconstructed Wireframes · Visual Exploration (Not Original Research Artifacts)',
+      image: '../../assets/apex-wireframes.jpg',
+      alt: 'Reconstructed low-fidelity wireframe exploration for APEX Agency showing dashboard chart, navigation drawer, leaderboard podium, and market breakdown table',
+      caption:
+        'Reconstructed low-fidelity layout exploration illustrating the screen structure across the Performance Dashboard, Navigation Drawer, August Leaderboard, and Market Breakdown.',
+    },
+    finalDesign: {
+      image: '../../assets/apex-final-design.jpg',
+      alt: 'APEX Agency final design showcase displaying the navigation drawer, September Performance Overview dashboard, and August Leaderboard screens',
+      caption:
+        'Final high-contrast black and gold UI presentation featuring the Navigation Drawer, September Performance Overview, and August Leaderboard.',
+    },
+    cta: {
+      heading: 'Have a similar project in mind?',
+      subheading: "Let's turn your ideas into meaningful digital experiences.",
+      label: "Let's Work Together",
+      href: '../../#contact-title',
+    },
+  },
 };

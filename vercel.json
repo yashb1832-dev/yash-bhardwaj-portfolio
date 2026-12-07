@@ -1,6 +1,7 @@
 {
   "redirects": [
-    { "source": "/projects/therapy", "destination": "/projects/therapy/", "permanent": true }
+    { "source": "/projects/therapy", "destination": "/projects/therapy/", "permanent": true },
+    { "source": "/projects/apex-agency", "destination": "/projects/apex-agency/", "permanent": true }
   ],
   "rewrites": [
     { "source": "/api/chat", "destination": "/api/chat.mjs" }
