@@ -6,9 +6,10 @@
   <meta name="description" content="Yash Bhardwaj, UI/UX and graphic designer. Explore recent work, skills, and services.">
   <title>Yash Bhardwaj | Design Portfolio</title>
   <link rel="icon" href="assets/hero-star.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <link rel="stylesheet" href="assistant.css?v=4">
-  <script src="script.js?v=3" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js" defer></script>
+  <script src="script.js?v=4" defer></script>
   <script src="assistant.js?v=6" defer></script>
 </head>
 <body>
@@ -232,22 +233,29 @@
         <div class="contact-content">
           <h2 id="contact-title">Let’s work <span class="accent">together</span></h2>
           <p>Have a Project in Mind? Send me a Message.</p>
-          <form class="contact-form" aria-describedby="form-status">
+          <form class="contact-form" aria-describedby="form-status" novalidate>
+            <div class="sr-only" aria-hidden="true">
+              <label for="website-honeypot">Leave this field empty</label>
+              <input id="website-honeypot" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
             <div class="field glass">
               <label class="sr-only" for="name">Name</label>
-              <input id="name" name="name" autocomplete="name" placeholder="Name*" required>
+              <input id="name" name="name" maxlength="80" autocomplete="name" placeholder="Name*" required>
             </div>
             <div class="field glass">
               <label class="sr-only" for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="Email*" required>
+              <input id="email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="Email*" required>
             </div>
             <div class="field glass message-field">
               <label class="sr-only" for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Message*" required></textarea>
+              <textarea id="message" name="message" maxlength="1500" placeholder="Message*" required></textarea>
             </div>
-            <button class="send-button" type="submit" disabled>Send Message</button>
-            <p class="form-status" id="form-status" role="status"></p>
-            <noscript><p>Demo form. Use the email link above to send a message.</p></noscript>
+            <button class="send-button" type="submit" disabled>
+              <span class="send-spinner" aria-hidden="true"></span>
+              <span class="send-button-label">Send Message</span>
+            </button>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            <noscript><p>Please enable JavaScript or email <a href="mailto:yb500789@gmail.com">yb500789@gmail.com</a> directly.</p></noscript>
           </form>
         </div>
       </section>
