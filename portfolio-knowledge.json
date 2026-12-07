@@ -109,7 +109,8 @@
   "ctaActions": [
     "discuss-project",
     "send-message",
+    "lets-connect",
     "schedule-call",
-    "discuss-opportunity"
+    "explore-work"
   ]
 }

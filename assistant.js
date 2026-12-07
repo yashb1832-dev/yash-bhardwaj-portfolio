@@ -1,12 +1,12 @@
 (() => {
   const WELCOME_STORAGE_KEY = 'yb_ai_welcome_dismissed';
   const WELCOME_TEXT =
-    "Hey there! 👋 I'm your AI portfolio assistant. Want to know more about my work, skills, or experience? Let's chat!";
+    "Hey! 👋 I'm Yash's AI companion. Let's talk ideas, creativity, or whatever's on your mind.";
 
-  const SUGGESTED_QUESTIONS = [
-    'Can you bring my idea to life?',
-    'Are you open to new opportunities?',
-    'How much would my project cost?',
+  const SMART_ACTION_CARDS = [
+    { icon: '💡', label: 'Discuss an Idea', prompt: 'Discuss an Idea' },
+    { icon: '🤝', label: 'Explore a Collaboration', prompt: 'Explore a Collaboration' },
+    { icon: '💬', label: 'Connect with Yash', prompt: 'Connect with Yash' },
   ];
 
   const ACTION_LINKS = {
@@ -14,7 +14,7 @@
       type: 'scroll',
       selector: '#contact-title',
       focusSelector: '#name',
-      label: "Let's Discuss Your Project",
+      label: 'Discuss My Project',
       primary: true,
     },
     'send-message': {
@@ -23,131 +23,190 @@
       label: 'Send a Message',
       primary: true,
     },
+    'lets-connect': {
+      type: 'link',
+      href: 'https://www.linkedin.com/in/yash-bhardwaj-a2453a333?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+      external: true,
+      label: "Let's Connect",
+      primary: true,
+    },
     'schedule-call': {
       type: 'link',
       href: 'tel:9350708106',
-      label: 'Schedule a Call',
+      label: 'Connect Over a Call',
     },
-    'discuss-opportunity': {
-      type: 'link',
-      href: 'mailto:yb500789@gmail.com?subject=Opportunity%20for%20Yash%20Bhardwaj',
-      label: 'Discuss an Opportunity',
-      primary: true,
-    },
-    projects: { type: 'scroll', selector: '#projects-title', label: 'View Recent Projects' },
+    'explore-work': { type: 'scroll', selector: '#projects-title', label: "Explore Yash's Work" },
+    projects: { type: 'scroll', selector: '#projects-title', label: "Explore Yash's Work" },
     skills: { type: 'scroll', selector: '#skills-title', label: 'Explore Skills' },
     tools: { type: 'scroll', selector: '#tools-title', label: 'See Tools & Tech' },
     faq: { type: 'scroll', selector: '#faq-title', label: 'Read FAQs' },
     contact: { type: 'scroll', selector: '#contact-title', label: 'Go to Contact' },
-  };
-
-  const LOCAL_FALLBACK_ANSWERS = {
-    idea: {
-      reply:
-        "Yes! Yash helps turn ideas into polished digital experiences across UI/UX design, graphic design, video editing, and AI-assisted development (from Figma concepts to responsive web and React builds).\n\nWhat type of project are you looking to create, and what timeline do you have in mind?",
-      suggestedLinks: ['discuss-project', 'send-message', 'projects'],
-    },
-    opportunities: {
-      reply:
-        "Yash welcomes conversations about new projects, collaborations, and opportunities in UI/UX design, graphic design, video editing, and AI-assisted development.\n\nAre you exploring a specific project or team role, and what key requirements or timeline are you working with?",
-      suggestedLinks: ['discuss-opportunity', 'schedule-call', 'send-message'],
-    },
-    cost: {
-      reply:
-        "Pricing depends on your project's scope, complexity, and deliverables—so there isn't a one-size-fits-all rate.\n\nIf you share your project type, key requirements, approximate budget, and target timeline, Yash can give you a tailored estimate directly.",
-      suggestedLinks: ['discuss-project', 'schedule-call', 'send-message'],
-    },
-    projectDetails: {
-      reply:
-        "Thanks for sharing those details! Yash begins every project by aligning on goals, requirements, and a clear timeline.\n\nYou can send your brief directly to yb500789@gmail.com or connect by phone at (935)070-8106 so he can review it and suggest next steps.",
-      suggestedLinks: ['discuss-project', 'send-message', 'schedule-call'],
-    },
-    skills: {
-      reply:
-        "Yash specializes in UI/UX Design (wireframes, prototypes, design systems, web & mobile apps), Graphic Design (brand identity & visual assets), Video Editing (motion graphics & color grading), and AI-Assisted Development (Figma to code & React).\n\nWhich of these areas fits what you're looking to build?",
-      suggestedLinks: ['skills', 'projects', 'discuss-project'],
-    },
-    projects: {
-      reply:
-        "Yash's featured highlights include Brand Identity Sketches (Stylistic, TravelMedVault, Trophy QR), Therapy (Mobile UI), Video Editing Workspace, Apex Agency (Mobile UI), Fyle My Style (Web UI), and his Design & Development Workspace.\n\nWould you like to build something in a similar style?",
-      suggestedLinks: ['projects', 'discuss-project'],
-    },
-    hire: {
-      reply:
-        "You can reach Yash directly at yb500789@gmail.com or (935)070-8106, download his resume from the header, or use the Contact section below.\n\nWhat kind of project or timeline would you like to discuss?",
-      suggestedLinks: ['discuss-project', 'schedule-call', 'send-message'],
-    },
-    tools: {
-      reply:
-        'Yash works with Figma, Adobe XD, Photoshop, Illustrator, Premiere Pro, After Effects, React, VS Code, Codex, Claude, and Google Antigravity.',
-      suggestedLinks: ['tools', 'skills'],
-    },
-    faq: {
-      reply:
-        'Yash starts by understanding your goals, audience, and requirements, then establishes a clear timeline before starting. He also redesigns existing apps and websites and integrates AI workflows.',
-      suggestedLinks: ['faq', 'discuss-project'],
+    'discuss-opportunity': {
+      type: 'link',
+      href: 'mailto:yb500789@gmail.com?subject=Opportunity%20for%20Yash%20Bhardwaj',
+      label: 'Send a Message',
+      primary: true,
     },
   };
 
-  function getLocalFallback(question) {
-    const q = question.trim().toLowerCase();
-    const isHinglish = /\b(kya|kaise|kaisa|namaste|shukriya|dhanyawad|bhai|yaar|btao|batao|karna|chahiye|kitna|paisa|kharcha|kaam|aap|tum|mera|meri|mujhe|haan|nahi)\b/i.test(q);
+  function isClientUnintelligible(text) {
+    const normalized = text.normalize('NFKC').trim();
+    if (!normalized) return true;
+    if (/[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3\p{N}]/u.test(normalized)) return false;
+    if (/^(?:\?{1,2}|\.{1,3}|…)$/u.test(normalized)) return false;
+    if (![...normalized].every((char) => !/\p{L}/u.test(char) || /\p{Script=Latin}/u.test(char))) return false;
+    const words = normalized.match(/\p{L}+/gu) || [];
+    if (words.length === 0) return true;
+    return words.every((word) => {
+      const lower = word.toLowerCase();
+      if (word.length < 3 || /^(?:h+m+|mhm+|ps+s*t+|ok+|hey+|hii+|yoo+)$/.test(lower)) return false;
+      return (
+        /^(.)\1{2,}$/u.test(lower) ||
+        /^(?:(?:asdf|qwer|zxcv|jkl|hjkl|uiop)){1,}$/.test(lower) ||
+        /^(?:(?:asd|sdf|qwe|zxc)){2,}$/.test(lower) ||
+        ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].some((row) => lower.length >= 5 && row.includes(lower)) ||
+        (lower.length >= 5 && /^[bcdfghjklmnpqrstvwxz]+$/.test(lower)) ||
+        (lower.length >= 8 && /^[a-z]+$/.test(lower) && /[bcdfghjklmnpqrstvwxz]{5}/.test(lower))
+      );
+    });
+  }
 
-    if (/^(hi+|hii+|hello+|hey+|helo+|hola|namaste|good\s*(morning|afternoon|evening)|gm|yo+|sup|wassup|what'?s\s*up|kya\s*haal(\s*hai)?|kaise\s*ho)\b[!.\s?]*$/i.test(q)) {
+  function getStaticFallback(rawMessage, currentHistory = []) {
+    const q = rawMessage.trim().toLowerCase();
+    const isHinglish = /\b(kya|kaise|kaisa|namaste|shukriya|dhanyawad|bhai|yaar|btao|batao|chahiye|kitna|hoga|kharcha|kaam|aap|tum|mujhe|haan|nahi|hai|karo|karna|banwana)\b/i.test(q);
+
+    if (isClientUnintelligible(rawMessage)) {
       return {
         reply: isHinglish
-          ? "Hey! 😊 Sab badhiya! Main Yash ka AI portfolio assistant hoon—batao aaj kya dekhna pasand karoge, ya kisi project ke baare mein baat karni hai?"
-          : "Hey there! 😊 Good to see you here. I'm Yash's AI assistant—just exploring his portfolio, or working on something cool yourself?",
+          ? 'Oops! 😅 Yeh samajh nahi aaya. Ek baar simple shabdon mein phir se likhoge?'
+          : "Oops! 😅 I didn't quite catch that. Could you try saying it another way?",
+        suggestions: [],
+        suggestedLinks: [],
+        mode: 'clarification',
+      };
+    }
+
+    if (/^(hi+|hii+|he+y+|hello+|helo+|hola|yo+|sup|gm|good\s*(morning|afternoon|evening))\b[!.\s]*$/i.test(q)) {
+      return {
+        reply: isHinglish ? 'Hey! 👋 Batao aaj din kaisa chal raha hai?' : "Hey there! 👋 How's your day going?",
+        suggestions: [],
         suggestedLinks: [],
       };
     }
+
+    if (/^(namaste|kaise\s*ho|kya\s*haal(\s*hai)?)\b[!.\s?]*$/i.test(q)) {
+      return { reply: 'Namaste! 😊 Sab badhiya—aap batao, aaj kya chal raha hai?', suggestions: [], suggestedLinks: [] };
+    }
+
+    if (/^(नमस्ते|नमस्कार|हाय)(?:$|[!.\s?])/u.test(q)) {
+      return { reply: 'नमस्ते! 😊 कैसे हैं आप? आज क्या चल रहा है?', suggestions: [], suggestedLinks: [] };
+    }
+
     if (/^(thanks?|thank\s*you|thx|ty|cool|nice|awesome|great|ok+|okay|shukriya|dhanyawad|badhiya)\b[!.\s]*$/i.test(q)) {
       return {
-        reply: isHinglish
-          ? "Anytime! 😊 Aur kuch jaanna ho toh bina jhijhak pooch lena."
-          : "Anytime! 😊 Feel free to ask if anything else comes to mind.",
+        reply: isHinglish ? 'Anytime! 😊 Aur kuch mind mein aaye toh bata dena.' : 'Anytime! 😊 Let me know if anything else comes to mind.',
+        suggestions: [],
         suggestedLinks: [],
       };
     }
-    if (/\b(who\s+are\s+you|are\s+you\s+(a\s+)?(bot|ai|real|human|yash)|tum\s+kaun|kaun\s+ho)\b/i.test(q)) {
+
+    if (q.includes('discuss an idea') || /\b(have an idea|got an idea|idea in mind|share my idea)\b/i.test(q)) {
       return {
         reply: isHinglish
-          ? "Main Yash Bhardwaj ka AI portfolio assistant hoon! 🤖 Main unke designs, projects aur skills ke baare mein help kar sakta hoon, aur agar aap connect karna chahein toh unse milwa bhi sakta hoon."
-          : "I'm Yash Bhardwaj's AI portfolio assistant! 🤖 I'm here to help you explore his work and answer questions, or help connect you directly with Yash if you'd like to collaborate.",
+          ? 'Ooh, interesting! 👀 Thoda batao—kya banane ka plan hai?'
+          : 'Ooh, interesting! 👀 Tell me more. What are you thinking of building?',
+        suggestions: ['Website Design', 'Mobile App', 'Branding / Video'],
         suggestedLinks: [],
       };
     }
-    if (q.includes('cost') || q.includes('price') || q.includes('pricing') || q.includes('how much') || q.includes('quote') || q.includes('rate') || q.includes('kitna') || q.includes('kharcha') || q.includes('paisa')) {
-      return LOCAL_FALLBACK_ANSWERS.cost;
+
+    if (q.includes('explore a collaboration') || /\b(collaborat|partner|team up|opportunit|hiring|hire|recruiter|full-?time|freelance)\b/i.test(q)) {
+      return {
+        reply: isHinglish
+          ? 'Awesome! 🤝 Kis tarah ki opportunity ya collaboration aap explore kar rahe ho?'
+          : 'Awesome! 🤝 What kind of opportunity or collaboration do you have in mind?',
+        suggestions: ['Full-time Opportunity', 'Freelance Project', 'Creative Collaboration'],
+        suggestedLinks: [],
+      };
     }
-    if (q.includes('opportunit') || q.includes('open to') || q.includes('available') || q.includes('job') || q.includes('position') || q.includes('role') || q.includes('hiring')) {
-      return LOCAL_FALLBACK_ANSWERS.opportunities;
+
+    if (q.includes('connect with yash') || /\b(contact|reach yash|send a message|connect over a call|call yash|email|phone)\b/i.test(q)) {
+      return {
+        reply: isHinglish
+          ? 'Bilkul! 😊 Aap Yash ko yb500789@gmail.com par message kar sakte ho ya (935)070-8106 par call kar sakte ho.'
+          : 'Happy to help you connect! 😊 You can message Yash at yb500789@gmail.com or reach him on (935)070-8106.',
+        suggestions: [],
+        suggestedLinks: ['send-message', 'schedule-call', 'discuss-project'],
+      };
     }
-    if (q.includes('bring my idea') || q.includes('idea to life') || q.includes('idea') || q.includes('can you build') || q.includes('can you design') || q.includes('banwana') || q.includes('banana')) {
-      return LOCAL_FALLBACK_ANSWERS.idea;
+
+    if (/\b(website|webstie|web\s*design|landing\s*page|e-?commerce|business\s*website)\b/i.test(q)) {
+      return {
+        reply: isHinglish
+          ? 'Nice! ✨ Yash modern UI/UX aur responsive websites design aur build karta hai. Kis tarah ki website chahiye?'
+          : 'Nice! ✨ Yash designs and builds modern websites. What kind of website are you thinking of?',
+        suggestions: ['Landing Page', 'Business Website', 'E-commerce'],
+        suggestedLinks: [],
+      };
     }
-    if (
-      /\b(week|weeks|month|months|budget|deadline|timeline|mvp|landing page|ecommerce|e-commerce|dashboard|saas|redesign)\b/i.test(q) ||
-      /(\$|₹|\binr\b|\busd\b)/i.test(q)
-    ) {
-      return LOCAL_FALLBACK_ANSWERS.projectDetails;
+
+    if (/\b(fitness|wellness|health|therapy|mobile\s*app|app\s*design)\b/i.test(q)) {
+      return {
+        reply:
+          'That sounds exciting! 💪 Yash has worked on wellness app design too. Are you starting from scratch or improving an existing app?',
+        suggestions: ['Share My Idea', 'Discuss Requirements', 'Discuss Budget'],
+        suggestedLinks: ['explore-work'],
+      };
     }
-    if (q.includes('skill') || q.includes('experience') || q.includes('service') || q.includes('do you do') || q.includes('kya karta')) {
-      return LOCAL_FALLBACK_ANSWERS.skills;
+
+    if (/\b(cost|price|pricing|quote|rate|budget|kitna|kharcha|paisa)\b/i.test(q)) {
+      return {
+        reply: isHinglish
+          ? 'Project ke requirements par depend karega 😊 Thoda apne idea ke baare mein batao, phir hum aage discuss kar sakte hain.'
+          : "It depends on your project's requirements 😊 Tell me a little about your idea, and we can go from there.",
+        suggestions: ['Share My Idea', 'Discuss Requirements', 'Discuss Budget'],
+        suggestedLinks: [],
+      };
     }
-    if (q.includes('project') || q.includes('work') || q.includes('therapy') || q.includes('apex') || q.includes('fyle') || q.includes('sketch') || q.includes('kaam')) {
-      return LOCAL_FALLBACK_ANSWERS.projects;
+
+    if (/\b(scratch|existing|redesign|requirements|timeline|week|month)\b/i.test(q)) {
+      return {
+        reply: isHinglish
+          ? 'Got it! 👍 Aap chaho toh Yash ke saath directly apni requirements share kar sakte ho—woh best next step suggest kar denge.'
+          : 'Got it! 👍 Whenever you’re ready, you can share those details directly with Yash so he can map out the next steps.',
+        suggestions: [],
+        suggestedLinks: ['discuss-project', 'send-message', 'schedule-call'],
+      };
     }
-    if (q.includes('hire') || q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('call') || q.includes('reach') || q.includes('resume') || q.includes('cv')) {
-      return LOCAL_FALLBACK_ANSWERS.hire;
+
+    if (/\b(projects?|work|portfolio)\b/i.test(q)) {
+      return {
+        reply:
+          "Yash's recent work spans brand identity sketches, the THERAPY wellness app, Apex Agency, Fyle My Style web UI, and video editing setups. Want to explore them?",
+        suggestions: ['Discuss an Idea', 'Explore Skills'],
+        suggestedLinks: ['explore-work'],
+      };
     }
-    if (q.includes('tool') || q.includes('figma') || q.includes('react') || q.includes('adobe') || q.includes('software')) {
-      return LOCAL_FALLBACK_ANSWERS.tools;
+
+    if (/\b(skills?|tools?|figma|react|adobe)\b/i.test(q)) {
+      return {
+        reply:
+          'Yash works across UI/UX design, graphic design, video editing, and AI-assisted development—using Figma, Adobe Creative Cloud, React, and AI coding tools.',
+        suggestions: ['Explore Yash\'s Work', 'Discuss an Idea'],
+        suggestedLinks: ['skills'],
+      };
     }
-    if (q.includes('process') || q.includes('long') || q.includes('ai')) {
-      return LOCAL_FALLBACK_ANSWERS.faq;
-    }
-    return null;
+
+    // Never repeat suggestions already selected by the user
+    const used = new Set(currentHistory.filter((t) => t.role === 'user').map((t) => t.text.trim().toLowerCase()));
+    used.add(q);
+    return {
+      reply: isHinglish
+        ? 'Interesting! 😊 Thoda aur detail batao—kya aap koi idea discuss karna chahte ho, collaboration explore kar rahe ho, ya Yash ka work dekhna chahte ho?'
+        : "Gotcha! 😊 Tell me a bit more—are you exploring an idea, a collaboration, or checking out Yash's work?",
+      suggestions: ['Discuss an Idea', 'Explore a Collaboration', "Explore Yash's Work"].filter((s) => !used.has(s.toLowerCase())),
+      suggestedLinks: [],
+    };
   }
 
   function createRobotSvg(idPrefix) {
@@ -322,14 +381,10 @@
 
         <div class="ai-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
 
-        <div class="ai-chips" aria-label="Suggested questions">
-          ${SUGGESTED_QUESTIONS.map(
-            (q) => `<button class="ai-chip" type="button">${q}</button>`
-          ).join('')}
-        </div>
+        <div class="ai-starter-actions" aria-label="Quick actions" hidden></div>
 
         <form class="ai-form">
-          <input class="ai-input" type="text" maxlength="500" autocomplete="off" placeholder="Ask me anything about my work..." aria-label="Ask me anything about my work">
+          <input class="ai-input" type="text" maxlength="500" autocomplete="off" placeholder="What's on your mind?" aria-label="What's on your mind?">
           <button class="ai-send-btn" type="submit" aria-label="Send message" disabled>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
@@ -354,7 +409,7 @@
 
     const panel = root.querySelector('.ai-panel');
     const messagesEl = root.querySelector('.ai-messages');
-    const chipsEl = root.querySelector('.ai-chips');
+    const starterEl = root.querySelector('.ai-starter-actions');
     const form = root.querySelector('.ai-form');
     const input = root.querySelector('.ai-input');
     const sendBtn = root.querySelector('.ai-send-btn');
@@ -365,10 +420,13 @@
 
     let isOpen = false;
     let isBusy = false;
+    let activeRequest = null;
     let stateResetTimer = null;
     let focusTimer = null;
     let welcomeTimer = null;
+    let starterHideTimer = null;
     let history = [];
+    const askedLower = new Set();
 
     const STATUS_LABELS = {
       idle: 'Online',
@@ -431,8 +489,35 @@
       }
     }
 
+    function clearDynamicSuggestions() {
+      messagesEl.querySelectorAll('.ai-dynamic-suggestions').forEach((container) => {
+        container.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          container.remove();
+          return;
+        }
+        container.classList.add('is-fading');
+        setTimeout(() => container.remove(), 180);
+      });
+    }
+
+    function hideStarterActions() {
+      if (starterEl.hidden || starterEl.classList.contains('is-hiding')) return;
+      starterEl.querySelectorAll('.ai-action-card').forEach((b) => { b.disabled = true; });
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        starterEl.hidden = true;
+        return;
+      }
+      starterEl.classList.add('is-hiding');
+      clearTimeout(starterHideTimer);
+      starterHideTimer = setTimeout(() => {
+        starterEl.hidden = true;
+        starterEl.classList.remove('is-hiding');
+      }, 200);
+    }
+
     function appendMessage(role, text, options = {}) {
-      const { suggestedLinks = [], isError = false, recordHistory = true } = options;
+      const { suggestedLinks = [], suggestions = [], isError = false } = options;
 
       const wrapper = document.createElement('div');
       wrapper.className = `ai-msg is-${role}${isError ? ' is-error' : ''}`;
@@ -452,6 +537,10 @@
             const link = document.createElement('a');
             link.className = `ai-nav-btn${meta.primary ? ' is-primary' : ''}`;
             link.href = meta.href;
+            if (meta.external) {
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+            }
             link.textContent = `${meta.label} →`;
             actions.appendChild(link);
           } else {
@@ -463,18 +552,37 @@
             actions.appendChild(btn);
           }
         }
-        wrapper.appendChild(actions);
+        if (actions.children.length > 0) {
+          wrapper.appendChild(actions);
+        }
+      }
+
+      if (role === 'assistant' && suggestions.length > 0) {
+        const validSuggestions = suggestions
+          .filter((s) => typeof s === 'string' && s.trim() && !askedLower.has(s.trim().toLowerCase()))
+          .slice(0, 3);
+
+        if (validSuggestions.length > 0) {
+          const sugWrap = document.createElement('div');
+          sugWrap.className = 'ai-dynamic-suggestions';
+          sugWrap.setAttribute('aria-label', 'Suggested follow-ups');
+          for (const label of validSuggestions) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'ai-chip';
+            chip.textContent = label;
+            chip.addEventListener('click', () => {
+              if (isBusy) return;
+              sendMessage(label);
+            });
+            sugWrap.appendChild(chip);
+          }
+          wrapper.appendChild(sugWrap);
+        }
       }
 
       messagesEl.appendChild(wrapper);
       scrollMessagesToBottom();
-
-      if (recordHistory) {
-        history.push({ role, text });
-        if (history.length > 16) {
-          history = history.slice(-16);
-        }
-      }
     }
 
     function showTypingIndicator() {
@@ -486,15 +594,42 @@
       return indicator;
     }
 
+    function syncComposer() {
+      sendBtn.disabled = isBusy || !input.value.trim();
+      starterEl.querySelectorAll('.ai-action-card').forEach((card) => {
+        card.disabled = isBusy;
+      });
+      messagesEl.querySelectorAll('.ai-dynamic-suggestions .ai-chip').forEach((chip) => {
+        chip.disabled = isBusy;
+      });
+    }
+
+    function renderStarterActions() {
+      clearTimeout(starterHideTimer);
+      starterEl.classList.remove('is-hiding');
+      const cards = SMART_ACTION_CARDS.map((item) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'ai-action-card';
+        button.dataset.prompt = item.prompt;
+        button.innerHTML = `<span class="ai-action-icon" aria-hidden="true">${item.icon}</span><span>${item.label}</span>`;
+        return button;
+      });
+      starterEl.replaceChildren(...cards);
+      starterEl.hidden = false;
+    }
+
     function seedInitialGreeting() {
-      messagesEl.innerHTML = '';
+      activeRequest?.abort();
+      activeRequest = null;
+      isBusy = false;
+      input.value = '';
+      messagesEl.replaceChildren();
       history = [];
-      appendMessage(
-        'assistant',
-        "Hi! 👋 I'm Yash's AI assistant. Whether you have a project idea, want to explore his work, or are looking to collaborate—how can I help today?",
-        { recordHistory: false }
-      );
-      chipsEl.hidden = false;
+      askedLower.clear();
+      appendMessage('assistant', WELCOME_TEXT);
+      renderStarterActions();
+      syncComposer();
     }
 
     function playWelcomeWave() {
@@ -537,88 +672,90 @@
       setRobotState(isBusy ? 'thinking' : 'idle');
     }
 
-    async function requestReply(userMessage, priorHistory) {
-      const fallback = getLocalFallback(userMessage);
+    function connectionMessage(message) {
+      if (/\p{Script=Devanagari}/u.test(message)) return 'अभी कनेक्शन में थोड़ी दिक्कत है। क्या आप फिर से कोशिश करेंगे?';
+      if (/\b(kya|kaise|bhai|yaar|chahiye|aap|mujhe|haan|nahi|hai)\b/i.test(message)) {
+        return 'Abhi connect karne mein thodi dikkat aa rahi hai 😅 Ek baar phir try karoge?';
+      }
+      return "Looks like I'm having a little trouble connecting right now. 😅 Could you try again?";
+    }
 
-      // When opened via file://, respond cleanly with verified local knowledge.
+    class ChatReplyError extends Error {}
+
+    async function requestReply(message, signal) {
       if (window.location.protocol === 'file:') {
-        if (fallback) return fallback;
-        return {
-          reply:
-            "I'm in offline mode right now, though I'd still love to help! You can ask about Yash's design or dev work, recent projects, or how to get in touch.",
-          suggestedLinks: [],
-        };
+        return getStaticFallback(message, history);
       }
 
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: userMessage, history: priorHistory }),
+        body: JSON.stringify({ message, history }),
+        signal,
       });
 
-      if (response.ok) {
-        return response.json();
+      if (response.status === 404 || response.status === 405) {
+        return getStaticFallback(message, history);
       }
 
-      const errBody = await response.json().catch(() => ({}));
-      if (response.status === 429) {
-        const rateErr = new Error(errBody.message || 'Too many requests. Please wait a moment and try again.');
-        rateErr.isRateLimit = true;
-        throw rateErr;
+      const data = await response.json().catch(() => null);
+      if (!response.ok || typeof data?.reply !== 'string' || !data.reply.trim()) {
+        throw new ChatReplyError(typeof data?.reply === 'string' ? data.reply : connectionMessage(message));
       }
-
-      if (fallback) {
-        return fallback;
-      }
-
-      if (errBody.error === 'AI_NOT_CONFIGURED' || response.status === 404 || response.status === 405) {
-        return {
-          reply:
-            "I'm in local portfolio mode right now—feel free to ask about Yash's UI/UX design, branding, video editing, or recent projects, and I'll point you in the right direction!",
-          suggestedLinks: [],
-        };
-      }
-
-      throw new Error(errBody.message || 'Unable to reach AI service.');
+      return data;
     }
 
     async function sendMessage(rawText) {
       const message = rawText.trim();
       if (!message || isBusy) return;
 
-      const priorHistory = history.slice();
+      const request = new AbortController();
+      activeRequest = request;
       isBusy = true;
-      sendBtn.disabled = true;
+      const timeout = setTimeout(() => request.abort(), 14500);
+
+      hideStarterActions();
+      clearDynamicSuggestions();
+      askedLower.add(message.toLowerCase());
+
+      syncComposer();
       appendMessage('user', message);
       setRobotState('thinking');
       const typingEl = showTypingIndicator();
 
       try {
-        const result = await requestReply(message, priorHistory);
+        const result = await requestReply(message, request.signal);
+        if (activeRequest !== request) return;
         typingEl.remove();
+
+        const validLinks = Array.isArray(result.suggestedLinks)
+          ? result.suggestedLinks.filter((k) => Boolean(ACTION_LINKS[k])).slice(0, 3)
+          : [];
+        const validSuggestions = Array.isArray(result.suggestions) ? result.suggestions.slice(0, 3) : [];
+
         appendMessage('assistant', result.reply, {
-          suggestedLinks: Array.isArray(result.suggestedLinks) ? result.suggestedLinks : [],
+          suggestedLinks: validLinks,
+          suggestions: result.mode === 'clarification' ? [] : validSuggestions,
         });
-        setRobotState('answering', 1800);
-      } catch (err) {
-        typingEl.remove();
-        const fallback = !err.isRateLimit ? getLocalFallback(message) : null;
-        if (fallback) {
-          appendMessage('assistant', fallback.reply, { suggestedLinks: fallback.suggestedLinks });
-          setRobotState('answering', 1600);
-        } else {
-          appendMessage(
-            'assistant',
-            err.isRateLimit
-              ? err.message
-              : "Hmm, I couldn't connect to the AI service right now. You can still explore Yash's projects or reach him directly at yb500789@gmail.com or (935)070-8106.",
-            { suggestedLinks: ['discuss-project', 'send-message'], isError: true }
-          );
-          setRobotState('error', 2600);
+
+        if (result.mode !== 'clarification') {
+          history = [...history, { role: 'user', text: message }, { role: 'assistant', text: result.reply }].slice(-8);
         }
+        setRobotState('answering', 1800);
+      } catch (error) {
+        if (activeRequest !== request) return;
+        typingEl.remove();
+        const reply = error instanceof ChatReplyError ? error.message : connectionMessage(message);
+        appendMessage('assistant', reply, { isError: true });
+        if (!input.value) input.value = message;
+        setRobotState('error', 2600);
       } finally {
-        isBusy = false;
-        sendBtn.disabled = input.value.trim().length === 0;
+        clearTimeout(timeout);
+        if (activeRequest === request) {
+          activeRequest = null;
+          isBusy = false;
+          syncComposer();
+        }
       }
     }
 
@@ -687,14 +824,17 @@
       input.focus({ preventScroll: true });
     });
 
-    chipsEl.addEventListener('click', (event) => {
-      const chip = event.target.closest('.ai-chip');
-      if (!chip || isBusy) return;
-      sendMessage(chip.textContent);
+    starterEl.addEventListener('click', (event) => {
+      const card = event.target.closest('.ai-action-card');
+      if (!card || isBusy) return;
+      sendMessage(card.dataset.prompt || card.textContent);
     });
 
     input.addEventListener('input', () => {
-      sendBtn.disabled = isBusy || input.value.trim().length === 0;
+      syncComposer();
+      if (input.value.trim().length > 0) {
+        hideStarterActions();
+      }
       if (!isBusy) {
         setRobotState(input.value.trim().length > 0 ? 'listening' : 'idle');
       }
