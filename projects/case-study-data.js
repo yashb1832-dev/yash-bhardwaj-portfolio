@@ -183,4 +183,96 @@ window.PORTFOLIO_CASE_STUDIES = {
       href: '../../#contact-title',
     },
   },
+  'fyle-my-style': {
+    indexLabel: 'FEATURED PROJECT / 03',
+    title: 'FYLEMYSTYLE',
+    tagline: 'Style Your World.',
+    category: 'Fashion, Lifestyle & E-Commerce Web Platform',
+    role: 'UI/UX Designer',
+    tools: 'Figma',
+    logo: '../../assets/fylemystyle-logo.png',
+    logoAlt: 'FyleMyStyle golden emblem logo',
+    heroImage: '../../assets/fylemystyle-showcase.jpg',
+    heroAlt:
+      'FyleMyStyle luxury black and gold website showcase featuring Shop screen with account dropdown, Style Your World landing page, and Shop by Categories grid',
+    overview:
+      'FyleMyStyle is a fashion, lifestyle, e-commerce, and social discovery web platform designed to help style enthusiasts discover curated looks, create personalized wishlists, and shop across categories in a refined black-and-gold experience.',
+    challenge:
+      'Fashion discovery and online shopping often feel disconnected or visually cluttered, making it harder for users to explore curated outfits, switch categories, and manage personal wishlists seamlessly.',
+    solution:
+      'A cohesive luxury web interface pairing an editorial "Style Your World" landing page, a dedicated Shop hub with quick account controls, and a visual "Shop by Categories" directory with golden circular icons.',
+    features: [
+      {
+        title: 'Style Your World Hero Experience',
+        description:
+          'Editorial landing page featuring the signature golden dress visual, community discovery copy, and clear Home, About Us, Features, Download, Contact Us, and Login / Sign Up navigation.',
+      },
+      {
+        title: 'Curated Shop & Account Hub',
+        description:
+          'Combines Shop, Feed, Leaders, and Chat navigation with instant search, notifications, promotional banners, and a structured account dropdown (My Account, My Cart, Wishlist, Settings, Logout).',
+      },
+      {
+        title: 'Shop by Categories Directory',
+        description:
+          'Clean multi-column category grid using cohesive golden circular icons across fashion, lifestyle, beauty, footwear, home, and gifting collections.',
+      },
+      {
+        title: 'Social Fashion Discovery',
+        description:
+          'Connects commerce with community features like Feed, Leaders, Chat, and personalized wishlists so users can discover and save unique looks.',
+      },
+      {
+        title: 'Luxury Black & Gold Visual Language',
+        description:
+          'Deep obsidian surfaces paired with metallic gold buttons, concentric orbital motifs, and warm editorial lighting establish a high-fashion aesthetic.',
+      },
+      {
+        title: 'Consistent Multi-Screen Architecture',
+        description:
+          'Unified header patterns, rounded pill buttons, and balanced negative space keep browsing effortless across landing, shop, and category views.',
+      },
+    ],
+    approach: {
+      pillars: [
+        {
+          heading: 'Visual Design Direction',
+          text: 'Matte black and obsidian charcoal backgrounds elevate golden fashion imagery and metallic accents without visual noise.',
+        },
+        {
+          heading: 'Information Hierarchy',
+          text: 'Clear top-bar navigation, prominent hero callouts ("Know More"), and modular category icons guide visitors smoothly from discovery to shopping.',
+        },
+        {
+          heading: 'User Experience Considerations',
+          text: 'Fast account dropdown access (My Cart, Wishlist, Settings) and scannable category grids minimize clicks while browsing.',
+        },
+      ],
+      processSteps: [
+        { num: '01', label: 'Concept & Flows' },
+        { num: '02', label: 'Wireframe Exploration' },
+        { num: '03', label: 'Visual Design' },
+        { num: '04', label: 'Screen Refinement' },
+      ],
+    },
+    wireframes: {
+      badge: 'Reconstructed Wireframes · Visual Exploration (Not Original Research Artifacts)',
+      image: '../../assets/fylemystyle-wireframes.jpg',
+      alt: 'Reconstructed desktop wireframe exploration for FyleMyStyle showing Shop navigation with dropdown, Style Your World landing layout, and Shop by Categories grid',
+      caption:
+        'Reconstructed low-fidelity desktop layout exploration illustrating the screen structure across the Shop hub, Landing Page, and Shop by Categories grid.',
+    },
+    finalDesign: {
+      image: '../../assets/fylemystyle-showcase.jpg',
+      alt: 'Complete FyleMyStyle final website showcase displaying Shop screen, Style Your World landing page, and Shop by Categories',
+      caption:
+        'Complete three-screen luxury black and gold website showcase presenting the Shop view with account dropdown, Style Your World landing page, and Shop by Categories.',
+    },
+    cta: {
+      heading: 'Have a similar project in mind?',
+      subheading: "Let's turn your ideas into meaningful digital experiences.",
+      label: "Let's Work Together",
+      href: '../../#contact-title',
+    },
+  },
 };
