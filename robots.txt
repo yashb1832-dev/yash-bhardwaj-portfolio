@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /api/
-Disallow: /lib/
 
-Sitemap: https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/sitemap.xml
+Sitemap: https://yashb1832-dev.github.io/sitemap.xml
