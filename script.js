@@ -160,6 +160,12 @@ contactForm.addEventListener('submit', async (event) => {
     // Ignore storage restrictions.
   }
 
+  if (window.YBPWA?.isOffline?.() || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+    window.YBPWA?.showToast?.('contact');
+    showFormError("You're offline. Please reconnect to the internet to send your message.");
+    return;
+  }
+
   setLoadingState(true);
   formStatus.className = 'form-status';
   formStatus.textContent = '';
@@ -167,6 +173,11 @@ contactForm.addEventListener('submit', async (event) => {
   try {
     initEmailJs();
     if (!window.emailjs || typeof window.emailjs.send !== 'function') {
+      const stillOnline = await (window.YBPWA?.reportNetworkFailure?.('contact') ?? Promise.resolve(navigator.onLine !== false));
+      if (!stillOnline) {
+        showFormError("You're offline. Please reconnect to the internet to send your message.");
+        return;
+      }
       throw new Error('EmailJS SDK unavailable');
     }
 
@@ -188,7 +199,12 @@ contactForm.addEventListener('submit', async (event) => {
     showFormSuccess();
   } catch (error) {
     console.error('[contact-form] Send failed:', error?.status || error?.message || error);
-    showFormError('Oops! Something went wrong. Please try again. 😊');
+    const stillOnline = await (window.YBPWA?.reportNetworkFailure?.('contact') ?? Promise.resolve(navigator.onLine !== false));
+    if (!stillOnline) {
+      showFormError("You're offline. Please reconnect to the internet to send your message.");
+    } else {
+      showFormError('Oops! Something went wrong. Please try again. 😊');
+    }
   } finally {
     setLoadingState(false);
   }

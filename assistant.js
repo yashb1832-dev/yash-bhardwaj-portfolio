@@ -683,16 +683,33 @@
     class ChatReplyError extends Error {}
 
     async function requestReply(message, signal) {
+      if (window.YBPWA?.isOffline?.() || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+        window.YBPWA?.showToast?.('chatbot');
+        throw new ChatReplyError('Reconnect to the internet to chat with my AI companion. 🤖');
+      }
+
       if (window.location.protocol === 'file:') {
         return getStaticFallback(message, history);
       }
 
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, history }),
-        signal,
-      });
+      let response;
+      try {
+        response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message, history }),
+          signal,
+        });
+      } catch (networkError) {
+        if (networkError?.name === 'AbortError') {
+          throw networkError;
+        }
+        const stillOnline = await (window.YBPWA?.reportNetworkFailure?.('chatbot') ?? Promise.resolve(false));
+        if (!stillOnline) {
+          throw new ChatReplyError('Reconnect to the internet to chat with my AI companion. 🤖');
+        }
+        throw networkError;
+      }
 
       if (response.status === 404 || response.status === 405) {
         return getStaticFallback(message, history);

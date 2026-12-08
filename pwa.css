@@ -1,0 +1,272 @@
+/* Toast Notifications (Top-Right / Top-Center on Mobile — zero overlap with bottom-right chatbot) */
+.yb-toast-stack {
+  --toast-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  z-index: 60;
+  display: grid;
+  gap: 10px;
+  width: min(370px, calc(100vw - 24px));
+  pointer-events: none;
+  font-family: var(--ui, var(--cs-ui, Poppins, sans-serif));
+}
+
+.yb-toast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 13px 12px 13px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 229, 255, 0.36);
+  background: rgba(15, 20, 29, 0.92);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52), 0 0 22px rgba(0, 229, 255, 0.14);
+  color: #eef4fb;
+  pointer-events: auto;
+  animation: yb-toast-in 240ms var(--toast-ease) both;
+  transition: opacity 200ms var(--toast-ease), transform 200ms var(--toast-ease);
+}
+
+.yb-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+}
+
+.yb-toast.is-pulsing {
+  animation: yb-toast-pulse 260ms var(--toast-ease);
+}
+
+.yb-toast-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 229, 255, 0.38);
+  background: rgba(0, 229, 255, 0.1);
+  color: var(--cyan, var(--cs-cyan, #00e5ff));
+}
+
+.yb-toast-copy {
+  min-width: 0;
+}
+
+.yb-toast-title {
+  margin: 0;
+  color: #fff;
+  font: 500 13.5px/1.3 var(--display, var(--cs-display, Orbitron, sans-serif));
+  letter-spacing: 0.02em;
+}
+
+.yb-toast-message {
+  margin: 4px 0 0;
+  color: #c5d4e4;
+  font: 400 12.5px/1.45 var(--ui, var(--cs-ui, Poppins, sans-serif));
+}
+
+.yb-toast-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #9cb0c5;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 160ms, color 160ms;
+}
+
+.yb-toast-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* Google Maps Offline Placeholder (preserves exact .contact-map dimensions) */
+.contact-map-wrap {
+  position: relative;
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 780 / 640;
+  border-radius: calc(30 * var(--u));
+  overflow: hidden;
+  background: var(--page, #111);
+}
+
+.contact-map-wrap .contact-map {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.contact-map-wrap .contact-map[hidden] {
+  display: none;
+}
+
+.contact-map-offline {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  padding: 28px 24px;
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(0, 229, 255, 0.12), transparent 62%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    #131820;
+  background-size: auto, 34px 34px, 34px 34px, auto;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 200ms ease;
+}
+
+.contact-map-offline[hidden] {
+  display: none;
+}
+
+.contact-map-offline:hover {
+  border-color: rgba(0, 229, 255, 0.55);
+}
+
+.contact-map-pin {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  background: rgba(0, 229, 255, 0.12);
+  color: var(--cyan, #00e5ff);
+  box-shadow: 0 0 28px rgba(0, 229, 255, 0.2);
+}
+
+.contact-map-offline h3 {
+  margin: 0;
+  color: #fff;
+  font: 500 clamp(15px, 1.4vw, 20px)/1.3 var(--display, Orbitron, sans-serif);
+}
+
+.contact-map-offline p {
+  max-width: 36ch;
+  margin: 0;
+  color: #b7c7d8;
+  font: 400 clamp(12.5px, 1.05vw, 14.5px)/1.55 var(--ui, Poppins, sans-serif);
+}
+
+.contact-map-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(0, 229, 255, 0.08);
+  color: #9beeff;
+  font: 500 12px/1.2 var(--ui, Poppins, sans-serif);
+}
+
+/* Subtle Install App Pill (bottom-left — never crowds chatbot) */
+.pwa-install-pill {
+  position: fixed;
+  left: max(18px, env(safe-area-inset-left));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 255, 0.32);
+  background: rgba(15, 20, 29, 0.88);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  animation: yb-toast-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pwa-install-pill[hidden] {
+  display: none;
+}
+
+.pwa-install-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px;
+  border: 0;
+  background: transparent;
+  color: #e9f6ff;
+  font: 500 12.5px/1 var(--ui, var(--cs-ui, Poppins, sans-serif));
+  cursor: pointer;
+}
+
+.pwa-install-trigger:hover {
+  color: var(--cyan, var(--cs-cyan, #00e5ff));
+}
+
+.pwa-install-dismiss {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #9bb0c6;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pwa-install-dismiss:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+@keyframes yb-toast-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes yb-toast-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@media (max-width: 700px) {
+  .yb-toast-stack {
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+
+  .contact-map-wrap {
+    max-height: 300px;
+  }
+
+  .pwa-install-pill {
+    left: 12px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yb-toast,
+  .pwa-install-pill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
