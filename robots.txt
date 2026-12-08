@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yashb1832-dev.github.io/sitemap.xml
+Sitemap: https://yashbdev.github.io/sitemap.xml
