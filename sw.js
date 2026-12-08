@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v1';
+const CACHE_VERSION = 'yb-portfolio-v2';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -21,6 +21,12 @@ const CORE_PRECACHE = [
 ];
 
 const ASSET_PRECACHE = [
+  './favicon.ico?v=2',
+  './assets/favicon-16x16.png?v=2',
+  './assets/favicon-32x32.png?v=2',
+  './assets/favicon-48x48.png?v=2',
+  './assets/favicon-192x192.png?v=2',
+  './assets/apple-touch-icon.png?v=2',
   './assets/pwa-icon-192.png',
   './assets/pwa-icon-512.png',
   './assets/pwa-icon-maskable-512.png',

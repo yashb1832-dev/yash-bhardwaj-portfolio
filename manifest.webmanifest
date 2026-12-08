@@ -29,9 +29,9 @@
       "purpose": "maskable"
     },
     {
-      "src": "assets/hero-star.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "assets/favicon-192x192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
