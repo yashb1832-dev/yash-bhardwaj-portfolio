@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/assets/og-portfolio.jpg</image:loc>
+      <image:title>Yash Bhardwaj — UI/UX Designer &amp; Creative Design Portfolio</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/assets/hero-designer.png</image:loc>
+      <image:title>Yash Bhardwaj UI/UX Designer Portfolio Illustration</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/projects/therapy/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/assets/therapy-showcase.jpg</image:loc>
+      <image:title>THERAPY Health and Wellness Mobile App UI/UX Case Study</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/assets/therapy-wireframes.jpg</image:loc>
+      <image:title>THERAPY Mobile App Wireframe Exploration</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/projects/apex-agency/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/assets/apex-agency-hero.jpg</image:loc>
+      <image:title>APEX Agency Performance and Leadership Mobile App UI/UX Case Study</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/assets/apex-final-design.jpg</image:loc>
+      <image:title>APEX Agency Mobile App Final Design Showcase</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/projects/fyle-my-style/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/assets/fylemystyle-showcase.jpg</image:loc>
+      <image:title>FyleMyStyle Fashion and E-Commerce Web Platform UI/UX Case Study</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashb1832-dev.github.io/yash-bhardwaj-portfolio/assets/fylemystyle-wireframes.jpg</image:loc>
+      <image:title>FyleMyStyle Desktop Wireframe Exploration</image:title>
+    </image:image>
+  </url>
+</urlset>

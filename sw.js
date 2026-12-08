@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v2';
+const CACHE_VERSION = 'yb-portfolio-v3';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -153,7 +153,9 @@ function isCacheableSameOrigin(requestUrl) {
     pathname.includes('/api/') ||
     pathname.endsWith('/.env') ||
     pathname.endsWith('/server.mjs') ||
-    pathname.includes('/lib/')
+    pathname.includes('/lib/') ||
+    pathname.endsWith('/robots.txt') ||
+    pathname.endsWith('/sitemap.xml')
   ) {
     return false;
   }
